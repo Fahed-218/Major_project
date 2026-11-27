@@ -13,5 +13,8 @@ public:
     void contribute(double amount);
     double percentComplete() const;
     bool isReached() const;
-
+    std::string getName() const;
+    std::string getDeadLine () const;
+    void display() const;
+    void reminder() const;
 };
