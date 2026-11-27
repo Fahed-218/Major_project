@@ -1,14 +1,28 @@
 #pragma once
-#include <string>
+#include <vector>
+#include <memory>
+#include "Account.h"
+#include "Category.h"
+#include "Budget.h"
+#include "SavingsGoal.h"
+#include "FileStorage.h"
 
-class FinanceManager;
-
-class FileStorage {
+class FinanceManager {
 private:
-    std::string filePath;
+    std::vector<std::unique_ptr<Account>> accounts;
+    std::vector<Category> categories;
+    std::vector<Budget> budgets;
+    std::vector<SavingsGoal> goals;
+    FileStorage storage;
 
 public:
-    explicit FileStorage(const std::string& filePath);
-    bool save(const FinanceManager& manager) const;
-    bool load(FinanceManager& manager) const;
+    explicit FinanceManager(const std::string& dataFile);
+    void addAccount(std::unique_ptr<Account> account);
+    void addCategory(const Category& category);
+    void addBudget(const Budget& budget);
+    void addGoal(const SavingsGoal& goal);
+    double totalBalance() const;
+    void printMonthlyReport() const;
+    bool saveData() const;
+    bool loadData();
 };
