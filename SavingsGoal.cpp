@@ -27,6 +27,14 @@ double SavingsGoal::getRemaining() const {
 string SavingsGoal::getName() const{
     return name;
 }
+void SavingsGoal::display () const{
+    cout << fixed << setprecision(2) << name <<":" << savedAmount / targetAmount << ", Deadline: " << deadline;
+}
+void SavingsGoal::Reminder() const {
+    if ( percentComplete() > 50) {
+        cout << "Congrats, you are more than halfway to your GOAL!";
+    }
+}
 string SavingsGoal::getDeadline() const {
     return deadline;
 }
