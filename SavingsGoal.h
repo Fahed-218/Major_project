@@ -16,5 +16,5 @@ public:
     std::string getName() const;
     std::string getDeadLine () const;
     void display() const;
-    void reminder() const;
+    void Reminder() const;
 };
