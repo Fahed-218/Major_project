@@ -1,6 +1,7 @@
 #include "SavingsGoal.h"
 #include <iostream>
 #include <stdexcept>
+#include <iomanip>
 using namespace std;
 
 
@@ -28,7 +29,7 @@ string SavingsGoal::getName() const{
     return name;
 }
 void SavingsGoal::display () const{
-    cout << fixed << setprecision(2) << name <<":" << savedAmount / targetAmount << ", Deadline: " << deadline;
+    cout << fixed << setprecision(2) << name <<":$" << savedAmount << "/$" << targetAmount << percentComplete() <<"%"<< ", Deadline: " << deadline;
 }
 void SavingsGoal::Reminder() const {
     if ( percentComplete() > 50) {
