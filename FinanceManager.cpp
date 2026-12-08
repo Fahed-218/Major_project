@@ -1,7 +1,13 @@
 #include"FinanceManager.h"
 #include <iostream>
 #include <string>
+#include <utility>
 using namespace std;
+
+
+void FinanceManager::addAccount(std::unique_ptr<Account> account) {
+    accounts.push_back(std::move(account));
+}
 
 void FinanceManager::printMonthlyReport() const {
   int month;
