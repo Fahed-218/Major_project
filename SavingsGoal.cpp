@@ -29,7 +29,7 @@ string SavingsGoal::getName() const{
     return name;
 }
 void SavingsGoal::display () const{
-    cout << fixed << setprecision(2) << name <<":$" << savedAmount << "/$" << targetAmount << percentComplete() <<"%"<< ", Deadline: " << deadline;
+    cout << fixed << setprecision(2) << name << ": $" << savedAmount << " of $" << targetAmount << " (" << percentComplete() << "%)" << "\n" << "Deadline: " << deadline << "\n";
 }
 void SavingsGoal::Reminder() const {
     if ( percentComplete() > 50) {
