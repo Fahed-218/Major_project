@@ -18,6 +18,4 @@ public:
     std::string getName() const;
     const std::vector<Transaction>& getTransactions() const;
     double totalSpentInCategory(const Category& c) const;
-    const std::vector<Transaction>& getTransactions() const;
-    void addTransaction(const Transaction& t);
 };
