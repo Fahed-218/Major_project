@@ -11,3 +11,6 @@ void Account::addTransaction(const Transaction& t) {
 const std::vector<Transaction>& Account::getTransactions() const {
     return transactions;
 }
+double Account::getBalance() const {
+    return balance;
+}
